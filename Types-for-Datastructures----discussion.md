@@ -36,4 +36,8 @@ Finally map-like objects need a completely different Category hierarchy. Since w
 
 The basic operations are to add a key-value pair and lookup a key. There is a fundamental split depending on whether a key is allowed by there more than once. If it is, lookup should probably return an Iterator over the values.  Otherwise these pretty much parallel the `GeneralisedSet` data structures. 
 
+## Constructors
+
+One advantage of getting this stuff right is that Constructors should work well for you. Something like `Container( IsQueue, 30)` should pick an implmentation and make you a queue with capacity 30. `GeneralisedSet( IsOrderedGeneralisedSetWithDeletion, <list of data> )` should make you an AVL tree or something similar initialised with the given contents. 
+
 
